@@ -8,11 +8,11 @@ A lightweight, frontend-only company search website built for the FileSure inter
 
 ## Live demo
 
-Add your public deployment link here after you deploy:
+**Live site:** https://s-jeevanantham.github.io/filesure-company-search/
 
-- GitHub Pages / Vercel URL: `<add link after deployment>`
+**Source code:** https://github.com/S-Jeevanantham/filesure-company-search
 
-See [Deployment](#deployment) for step-by-step instructions.
+The site is hosted on GitHub Pages from the `main` branch (root folder).
 
 ---
 
@@ -244,6 +244,8 @@ The website is fully static. No environment variables, build command, login or s
 
 ### Option A: GitHub Pages (free)
 
+The site is already live at https://s-jeevanantham.github.io/filesure-company-search/ . To set it up from scratch:
+
 1. Create a new empty repository on GitHub, for example `filesure-company-search`.
 2. In this project folder, run:
 
@@ -289,12 +291,12 @@ npx vercel --prod # production deploy
 
 ### After deployment checklist
 
-- [ ] Public URL opens without a login.
-- [ ] Dataset stats show 600 records (CSV loads on the deployed site).
+- [x] Public URL opens without a login.
+- [x] Dataset stats show 600 records (CSV loads on the deployed site).
 - [ ] Search works: `Bluepeak`, `Chandka Textiles`, `Everline Foods`, `U63241UP2023PTC100000`.
 - [ ] State + status filters work together with search.
 - [ ] Mobile layout has no horizontal scroll.
-- [ ] Add the live URL to the top of this README.
+- [x] Add the live URL to the top of this README.
 
 ---
 
