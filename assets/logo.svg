@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="FileSure">
+  <defs>
+    <linearGradient id="fs-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0B2A6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#fs-bg)"/>
+  <path d="M16 10.5h10.5L34 18v18a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 14 36V13a2.5 2.5 0 0 1 2-2.5Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M26.5 10.5V18H34" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19.5 27.5l4.2 4.2 8-9" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

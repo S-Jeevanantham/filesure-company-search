@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileSure – Smart Company Search</title>
+  <meta name="description" content="Search Indian company records by company name, previous name or CIN. Built with fuzzy search and filters for state and company status.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Typography: Inter with system-font fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to results</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FileSure home">
+        <img class="brand-logo" src="assets/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">File<span class="brand-name-accent">Sure</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link is-active" href="#search" aria-current="page">Company Search</a>
+      </nav>
+
+      <p class="header-tagline">Indian company records, made searchable.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero + search ============ -->
+    <section id="search" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">
+          <span class="eyebrow-icon" aria-hidden="true"><i data-lucide="badge-check"></i></span>
+          Trusted company data for India
+        </p>
+
+        <h1 id="hero-title">Find the right company. <span class="accent">Every time.</span></h1>
+        <p class="hero-sub">Search Indian company records using company names, previous names or CIN.</p>
+
+        <form id="search-form" class="search-panel" role="search" aria-label="Search companies" novalidate>
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"><i data-lucide="search"></i></span>
+            <label class="sr-only" for="search-input">Search by company name, previous name or CIN</label>
+            <input
+              id="search-input"
+              name="q"
+              type="search"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="200"
+              placeholder="Search company name, previous name or CIN…"
+              disabled
+            >
+            <button type="button" id="clear-search" class="clear-search" aria-label="Clear search" hidden>
+              <span class="clear-search-icon" aria-hidden="true"><i data-lucide="x"></i></span>
+            </button>
+          </div>
+
+          <div class="filters">
+            <div class="filter-field">
+              <label for="state-filter">Registered state</label>
+              <div class="select-wrap">
+                <select id="state-filter" name="state" disabled>
+                  <option value="">All states</option>
+                </select>
+                <span class="select-icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="status-filter">Company status</label>
+              <div class="select-wrap">
+                <select id="status-filter" name="status" disabled>
+                  <option value="">All statuses</option>
+                </select>
+                <span class="select-icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </div>
+            </div>
+
+            <button type="button" id="reset-filters" class="btn btn-outline reset-button" disabled>
+              <span class="btn-icon" aria-hidden="true"><i data-lucide="rotate-ccw"></i></span>
+              Reset filters
+            </button>
+          </div>
+        </form>
+
+        <p id="dataset-stats" class="dataset-stats" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ Results area ============ -->
+    <section class="results-section" aria-label="Company search results">
+      <div class="container">
+        <p id="dataset-notice" class="notice" role="status" hidden></p>
+
+        <!-- Loading state -->
+        <div id="state-loading" class="state-panel state-panel--center loading-panel">
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="loading-text">Loading company records…</p>
+          <p class="loading-sub">Reading the CSV dataset. This takes a moment.</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="state-error" class="state-panel state-panel--center" role="alert" hidden>
+          <div class="state-icon state-icon--danger" aria-hidden="true">
+            <span class="state-icon-inner"><i data-lucide="alert-triangle"></i></span>
+          </div>
+          <h2>Unable to load company records</h2>
+          <p id="error-message" class="state-text">The company data file could not be loaded.</p>
+          <p id="error-detail" class="error-detail" hidden></p>
+          <button type="button" id="retry-button" class="btn btn-primary">
+            <span class="btn-icon" aria-hidden="true"><i data-lucide="rotate-ccw"></i></span>
+            Try again
+          </button>
+        </div>
+
+        <!-- Intro / empty state -->
+        <div id="state-empty" class="state-panel state-intro" hidden>
+          <div class="state-icon" aria-hidden="true">
+            <span class="state-icon-inner"><i data-lucide="building-2"></i></span>
+          </div>
+          <h2>Search Indian company records</h2>
+          <p class="state-text">Type a company name, a previous name or a CIN. Search also works with partial names and small spelling mistakes.</p>
+
+          <div class="tips-grid">
+            <div class="tip-card">
+              <h3>Company name</h3>
+              <p>Full or partial names work. Try a short name.</p>
+              <button type="button" class="example-chip" data-example="Bluepeak">Try “Bluepeak”</button>
+            </div>
+            <div class="tip-card">
+              <h3>Previous company name</h3>
+              <p>Find a company by a name it used before.</p>
+              <button type="button" class="example-chip" data-example="Everline Foods">Try “Everline Foods”</button>
+            </div>
+            <div class="tip-card">
+              <h3>Company number (CIN)</h3>
+              <p>Use a full CIN or only a part of it.</p>
+              <button type="button" class="example-chip" data-example="100137">Try “100137”</button>
+            </div>
+          </div>
+
+          <p class="tips-note">Tip: combine a search with the state and status filters to narrow the results.</p>
+        </div>
+
+        <!-- No results state -->
+        <div id="state-no-results" class="state-panel state-panel--center" hidden>
+          <div class="state-icon state-icon--muted" aria-hidden="true">
+            <span class="state-icon-inner"><i data-lucide="search"></i></span>
+          </div>
+          <h2>No companies found</h2>
+          <p id="no-results-text" class="state-text">No records match your current search and filters.</p>
+          <ul class="suggestions">
+            <li>Check the spelling of the company name.</li>
+            <li>Try a shorter company name.</li>
+            <li>Search using the previous company name.</li>
+            <li>Try the CIN, or a part of it.</li>
+            <li>Remove filters and try again.</li>
+          </ul>
+          <button type="button" id="no-results-reset" class="btn btn-primary">
+            <span class="btn-icon" aria-hidden="true"><i data-lucide="rotate-ccw"></i></span>
+            Clear search and filters
+          </button>
+        </div>
+
+        <!-- Results -->
+        <div id="results-header" class="results-header" hidden>
+          <div class="results-heading">
+            <h2 id="results-title" class="results-title" tabindex="-1">Search results</h2>
+            <p id="results-summary" class="results-summary"></p>
+          </div>
+          <p id="results-meta" class="results-meta"></p>
+        </div>
+
+        <ul id="results-list" class="results-grid" aria-label="Company results" hidden></ul>
+
+        <div class="load-more-wrap">
+          <button type="button" id="load-more" class="btn btn-outline" hidden>Show more companies</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" width="24" height="24" alt="">
+        <span>FileSure Company Search</span>
+      </div>
+      <p class="footer-note">Built on a provided sample dataset of 600 Indian company records. For demonstration only.</p>
+    </div>
+  </footer>
+
+  <!-- Screen-reader announcements -->
+  <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+
+  <!-- Libraries are bundled locally so the site has no runtime dependency on third-party CDNs -->
+  <script src="js/vendor/fuse.min.js" defer></script>
+  <script src="js/vendor/papaparse.min.js" defer></script>
+  <script src="js/vendor/lucide.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

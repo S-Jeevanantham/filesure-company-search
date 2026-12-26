@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Local tooling (not needed by the static site)
+node_modules/
+npm-debug.log*
+.vercel/
